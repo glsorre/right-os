@@ -22,9 +22,11 @@ modules:
         - atim/starship
         - bieszczaders/kernel-cachyos
         - bieszczaders/kernel-cachyos-addons
+        - scottames/ghostty
     install:
       packages:
         - libdnf5-plugin-actions
+        - ghostty
         - git
         - kernel-cachyos
         - lm_sensors-libs
