@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Antigravity
+Comment=Google Antigravity agent manager
+Exec=/usr/lib/antigravity/antigravity %U
+Icon=antigravity
+Type=Application
+Categories=Development;
+StartupWMClass=Antigravity

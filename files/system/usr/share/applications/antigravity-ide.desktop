@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Antigravity IDE
+Comment=Google Antigravity IDE
+Exec=/usr/lib/antigravity-ide/antigravity-ide %F
+Icon=antigravity-ide
+Type=Application
+Categories=Development;IDE;TextEditor;
+MimeType=text/plain;inode/directory;
+StartupWMClass=Antigravity IDE
