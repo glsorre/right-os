@@ -75,8 +75,9 @@ modules:
       - notify: true
         scope: system
         install:
+          - app.drey.Warp
+          - com.dec05eba.gpu_screen_recorder
           - com.github.marhkb.Pods
-          - com.github.rafostar.Clapper
           - com.github.tchx84.Flatseal
           - com.google.Chrome
           - com.ranfdev.DistroShelf
