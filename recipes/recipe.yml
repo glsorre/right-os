@@ -108,6 +108,7 @@ modules:
       - antigravity.sh
       - claude-desktop.sh
       - kiro.sh
+      - kiro-crew.sh
       - grok-bot.sh
       - cachyos-kernel-default.sh
       - tuxedo-drivers.sh
