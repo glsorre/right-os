@@ -106,6 +106,7 @@ modules:
       - 1-password.sh
       - vscode-cursor.sh
       - antigravity.sh
+      - claude-desktop.sh
       - grok-bot.sh
       - cachyos-kernel-default.sh
       - tuxedo-drivers.sh
