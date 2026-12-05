@@ -22,6 +22,8 @@ modules:
 
   - type: dnf
     repos:
+      files:
+        - https://pkgs.tailscale.com/stable/fedora/tailscale.repo
       copr:
         - atim/starship
         - bieszczaders/kernel-cachyos
