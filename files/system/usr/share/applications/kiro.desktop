@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Kiro
+Comment=Kiro AI IDE
+Exec=/usr/lib/kiro/kiro %F
+Icon=kiro
+Type=Application
+Categories=Development;IDE;TextEditor;
+MimeType=text/plain;inode/directory;
+StartupWMClass=Kiro

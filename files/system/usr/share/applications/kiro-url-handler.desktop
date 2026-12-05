@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Kiro - URL Handler
+Exec=/usr/lib/kiro/kiro --open-url %U
+Icon=kiro
+Type=Application
+NoDisplay=true
+MimeType=x-scheme-handler/kiro;

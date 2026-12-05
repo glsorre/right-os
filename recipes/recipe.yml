@@ -107,6 +107,7 @@ modules:
       - vscode-cursor.sh
       - antigravity.sh
       - claude-desktop.sh
+      - kiro.sh
       - grok-bot.sh
       - cachyos-kernel-default.sh
       - tuxedo-drivers.sh
