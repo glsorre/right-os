@@ -31,6 +31,8 @@ modules:
         - scottames/ghostty
     install:
       packages:
+        - fuse
+        - fuse-libs
         - libdnf5-plugin-actions
         - ghostty
         - git
