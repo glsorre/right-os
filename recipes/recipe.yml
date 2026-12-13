@@ -33,10 +33,10 @@ modules:
       packages:
         - fuse
         - fuse-libs
-        - libdnf5-plugin-actions
         - ghostty
         - git
         - kernel-cachyos
+        - libdnf5-plugin-actions
         - lm_sensors-libs
         - neovim
         - nethogs
@@ -50,8 +50,9 @@ modules:
         - scx-tools
         - starship
         - tailscale
-        - zsh
         - uv
+        - webkit2gtk4.1
+        - zsh
     remove:
       packages:
         - kernel
