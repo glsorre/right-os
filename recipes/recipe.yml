@@ -37,6 +37,7 @@ modules:
         - git
         - kernel-cachyos
         - libdnf5-plugin-actions
+        - libfido2
         - lm_sensors-libs
         - neovim
         - nethogs
@@ -52,6 +53,7 @@ modules:
         - tailscale
         - uv
         - webkit2gtk4.1
+        - yubikey-manager
         - zsh
     remove:
       packages:
