@@ -33,6 +33,7 @@ modules:
       packages:
         - fuse
         - fuse-libs
+        - gcr3
         - ghostty
         - git
         - kernel-cachyos
