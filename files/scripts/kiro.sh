@@ -2,8 +2,9 @@
 
 set -oue pipefail
 
-# shortcut: pinned to Kiro's versioned tarball URL (no dnf repo or latest alias exists), bump by hand from https://kiro.dev/downloads/ide/
-URL="https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.4.154/tar/kiro-ide-1.4.154-stable-linux-x64.tar.gz"
+# Kiro has no dnf repo, but its update feed gives the current tarball URL; it changes with each release.
+FEED="https://prod.download.desktop.kiro.dev/stable/metadata-linux-x64-stable.json"
+URL=$(curl -fsSL "$FEED" | grep -o '"url":"[^"]*\.tar\.gz"' | cut -d'"' -f4)
 
 # /opt is /var/opt on atomic images, so install under /usr/lib
 mkdir -p /usr/lib/kiro

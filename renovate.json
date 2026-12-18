@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Only tracks the tuxedo-drivers tag; GitHub Actions are handled by Dependabot",
+  "enabledManagers": ["custom.regex"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "extractVersion skips the _rc tags",
+      "managerFilePatterns": ["/^files/scripts/tuxedo-drivers\\.sh$/"],
+      "matchStrings": ["TAG=v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "tuxedo-drivers",
+      "packageNameTemplate": "tuxedocomputers/development/packages/tuxedo-drivers",
+      "datasourceTemplate": "gitlab-tags",
+      "registryUrlTemplate": "https://gitlab.com",
+      "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)$",
+      "versioningTemplate": "semver"
+    }
+  ]
+}
