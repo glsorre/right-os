@@ -31,6 +31,8 @@ modules:
         - scottames/ghostty
     install:
       packages:
+        - cargo
+        - clippy
         - fuse
         - fuse-libs
         - gcr3
@@ -47,6 +49,9 @@ modules:
         - openssh-server
         - podman-compose
         - podman-docker
+        - rust
+        - rust-analyzer
+        - rustfmt
         - scx-manager
         - scx-scheds
         - scx-tools
