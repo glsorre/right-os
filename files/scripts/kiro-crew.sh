@@ -19,5 +19,12 @@ rm -rf "$TMP"
 sed -i 's|/opt/KiroCrew/|/usr/lib/kirocrew/|' /usr/share/applications/kirocrew-desktop.desktop
 chmod 4755 /usr/lib/kirocrew/chrome-sandbox
 ln -sf /usr/lib/kirocrew/kirocrew-desktop /usr/bin/kirocrew-desktop
+
+# ostree zeroes mtimes, so the app's per-user bytecode cache (~/.kiro/crew/cache/pycache) can go stale across
+# updates; make the launcher use the bundled, hash-checked bytecode instead. The grep fails the build if the patch stops applying.
+LAUNCHER=/usr/lib/kirocrew/resources/backend-dist/kirocrew-backend/bin/kirocrew
+sed -i 's|^exec "\$DIR/python3.12"|export PYTHONPYCACHEPREFIX= PYTHONDONTWRITEBYTECODE=1\n&|' "$LAUNCHER"
+grep -q '^export PYTHONPYCACHEPREFIX=' "$LAUNCHER"
+
 # register the kirocrew:// handler
 update-desktop-database /usr/share/applications
