@@ -119,6 +119,7 @@ modules:
       - kiro-crew.sh
       - orca.sh
       - grok-bot.sh
+      - goose.sh
       - cachyos-kernel-default.sh
       - tuxedo-drivers.sh
       - initramfs.sh
