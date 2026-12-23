@@ -24,6 +24,7 @@ modules:
     repos:
       files:
         - https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+        - https://cli.github.com/packages/rpm/gh-cli.repo
       copr:
         - atim/starship
         - bieszczaders/kernel-cachyos
@@ -33,12 +34,15 @@ modules:
       packages:
         - cargo
         - clippy
+        - eza
         - fuse
         - fuse-libs
         - gcr3
+        - gh
         - ghostty
         - git
         - kernel-cachyos
+        - lazygit
         - libdnf5-plugin-actions
         - libfido2
         - lm_sensors-libs
@@ -106,11 +110,6 @@ modules:
           - io.missioncenter.MissionCenter
       - scope: user
 
-  - type: soar
-    additional-repos: true
-    auto-upgrade: true
-    upgrade-interval: '12h'
-
   - type: script
     secrets:
       - type: env
@@ -128,6 +127,7 @@ modules:
       - orca.sh
       - grok-bot.sh
       - goose.sh
+      - atuin.sh
       - cachyos-kernel-default.sh
       - tuxedo-drivers.sh
       - initramfs.sh
