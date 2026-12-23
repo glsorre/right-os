@@ -43,5 +43,7 @@ jobs:
           # enabled by default, disable if your image is small and you want faster builds
           maximize_build_space: true
 
-          # rechunk the final image so updates only download the parts that changed
-          build_chunked_oci: true
+          # No rechunking (build_chunked_oci): it took over a third of the build, and updates still downloaded 4+ GB of 7,
+          # since most of what changes is the repackaged apps, which it lumps into one layer.
+          # zstd compresses much faster than the default gzip.
+          build_opts: --compression-format zstd
