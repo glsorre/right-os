@@ -29,11 +29,10 @@ modules:
         - atim/starship
         - bieszczaders/kernel-cachyos
         - bieszczaders/kernel-cachyos-addons
+        - jdxcode/mise
         - scottames/ghostty
     install:
       packages:
-        - cargo
-        - clippy
         - eza
         - fuse
         - fuse-libs
@@ -46,6 +45,7 @@ modules:
         - libdnf5-plugin-actions
         - libfido2
         - lm_sensors-libs
+        - mise
         - neovim
         - nethogs
         - nodejs26
@@ -53,9 +53,6 @@ modules:
         - openssh-server
         - podman-compose
         - podman-docker
-        - rust
-        - rust-analyzer
-        - rustfmt
         - scx-manager
         - scx-scheds
         - scx-tools
@@ -126,7 +123,6 @@ modules:
       - kiro-crew.sh
       - orca.sh
       - grok-bot.sh
-      - goose.sh
       - atuin.sh
       - cachyos-kernel-default.sh
       - tuxedo-drivers.sh
