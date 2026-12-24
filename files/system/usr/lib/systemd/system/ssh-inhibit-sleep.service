@@ -1,0 +1,10 @@
+[Unit]
+Description=Block sleep while an SSH session is open
+After=systemd-logind.service
+
+[Service]
+ExecStart=/usr/libexec/right-os/ssh-inhibit-sleep
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

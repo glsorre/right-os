@@ -80,6 +80,7 @@ modules:
   - type: systemd
     system:
       enabled:
+        - ssh-inhibit-sleep.service
         - sshd.service
         - tailscaled.service
     user:

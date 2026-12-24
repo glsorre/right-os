@@ -1,0 +1,23 @@
+#!/usr/bin/bash
+# Holds a sleep lock while an SSH session is open: cosmic-idle only counts local input as activity.
+set -uo pipefail
+
+ssh_active() {
+    local id props
+    for id in $(loginctl list-sessions --no-legend | awk '{print $1}'); do
+        props=$(loginctl show-session "$id" -p Service -p State 2>/dev/null) || continue
+        # "closing" sessions are disconnected but left processes behind, e.g. tmux
+        [[ $props == *Service=sshd* && $props != *State=closing* ]] && return 0
+    done
+    return 1
+}
+
+if [[ ${1-} == hold ]]; then
+    while ssh_active; do sleep 10; done
+    exit 0
+fi
+
+while :; do
+    ssh_active && systemd-inhibit --what=sleep --mode=block --who=sshd --why="SSH session open" "$0" hold
+    sleep 10
+done
