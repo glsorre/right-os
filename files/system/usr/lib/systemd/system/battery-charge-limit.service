@@ -1,0 +1,11 @@
+[Unit]
+Description=Limit battery charging to 80%
+After=systemd-modules-load.service upower.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/right-os/battery-charge-limit
+
+[Install]
+WantedBy=multi-user.target

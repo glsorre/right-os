@@ -1,0 +1,29 @@
+#!/usr/bin/bash
+# Limits charging to 80% through the TUXEDO driver, which ignores the thresholds unless charge_type is Custom.
+set -euo pipefail
+
+START=70
+END=80
+SYSFS=${1:-/sys/class/power_supply/BAT0}
+WAIT=${2:-30}
+
+# clevo_acpi adds these attributes when it loads, which can be after this service starts.
+for ((i = 0; i < WAIT; i++)); do
+    [[ -e $SYSFS/charge_type && -e $SYSFS/charge_control_end_threshold ]] && break
+    sleep 1
+done
+if [[ ! -e $SYSFS/charge_type || ! -e $SYSFS/charge_control_end_threshold ]]; then
+    echo "No charge limit support at $SYSFS, nothing to do"
+    exit 0
+fi
+
+echo "$START" > "$SYSFS/charge_control_start_threshold"
+echo "$END" > "$SYSFS/charge_control_end_threshold"
+echo Custom > "$SYSFS/charge_type"
+
+state="$(<"$SYSFS/charge_control_start_threshold") $(<"$SYSFS/charge_control_end_threshold") $(<"$SYSFS/charge_type")"
+if [[ $state != "$START $END Custom" ]]; then
+    echo "Charge limit was not applied, driver reports: $state" >&2
+    exit 1
+fi
+echo "Charging starts below $START% and stops at $END%"
