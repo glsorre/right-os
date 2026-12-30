@@ -33,6 +33,7 @@ modules:
         - scottames/ghostty
     install:
       packages:
+        - distrobox
         - eza
         - fuse
         - fuse-libs
