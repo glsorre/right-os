@@ -122,6 +122,7 @@ modules:
       - vscode-cursor.sh
       - antigravity.sh
       - claude-desktop.sh
+      - docker-sbx.sh
       - kiro.sh
       - kiro-crew.sh
       - orca.sh
