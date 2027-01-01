@@ -1,0 +1,3 @@
+# Install the xterm-ghostty terminfo on SSH hosts, or fall back to xterm-256color.
+# Without it, keys such as backspace and the arrows misbehave in remote shells.
+shell-integration-features = ssh-env,ssh-terminfo
